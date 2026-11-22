@@ -52,8 +52,8 @@ exports.handler = async (event, context) => {
     }
 
     try {
-        // Fetch contacts from Brevo list (listId: 2)
-        const listId = 2;
+        // Same list as the subscribe function (BREVO_LIST_ID, default 2)
+        const listId = parseInt(process.env.BREVO_LIST_ID, 10) || 2;
         const response = await fetch(`https://api.brevo.com/v3/contacts/lists/${listId}`, {
             method: 'GET',
             headers: {

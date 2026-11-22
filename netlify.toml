@@ -6,7 +6,9 @@
 
 # Environment variables hint
 # Add these in Netlify Dashboard > Site settings > Environment variables:
-# BREVO_API_KEY = your-api-key-here
+# BREVO_API_KEY = your-api-key-here (an API key starting xkeysib-, not an SMTP key)
+# BREVO_LIST_ID = number of the Brevo list new subscribers join (default 2)
+# SEND_WELCOME_EMAIL = false   (set this if a Brevo automation sends the welcome email)
 
 [[headers]]
   for = "/*"

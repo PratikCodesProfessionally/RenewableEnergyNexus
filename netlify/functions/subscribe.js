@@ -36,7 +36,12 @@ exports.handler = async (event, context) => {
     }
 
     const apiKey = process.env.BREVO_API_KEY;
-    const listId = 2; // Your Brevo list ID
+    // Brevo list the subscriber is added to. Set BREVO_LIST_ID in Netlify to the
+    // list your welcome automation watches (the #number shown next to the list).
+    const listId = parseInt(process.env.BREVO_LIST_ID, 10) || 2;
+    // Set SEND_WELCOME_EMAIL=false if a Brevo automation sends the welcome email,
+    // otherwise new subscribers get two welcome emails.
+    const sendWelcome = process.env.SEND_WELCOME_EMAIL !== 'false';
 
     // Check if API key is configured
     if (!apiKey || apiKey === 'YOUR_BREVO_API_KEY') {
@@ -91,7 +96,7 @@ exports.handler = async (event, context) => {
             body: JSON.stringify({
                 email: email,
                 attributes: {
-                    FIRSTNAME: firstName,
+                    VORNAME: firstName,
                     LASTNAME: lastName,
                     SOURCE: 'Website Subscription'
                 },
@@ -117,11 +122,24 @@ exports.handler = async (event, context) => {
                     headers,
                     body: JSON.stringify({ 
                         error: errorData.message || 'Failed to add subscriber',
+                        code: errorData.code,
                         success: false,
                         status: addContactResponse.status
                     })
                 };
             }
+        }
+
+        if (!sendWelcome) {
+            return {
+                statusCode: 200,
+                headers,
+                body: JSON.stringify({
+                    success: true,
+                    message: 'Successfully subscribed! Check your email for a welcome message.',
+                    email: email
+                })
+            };
         }
 
         // Step 2: Send welcome email

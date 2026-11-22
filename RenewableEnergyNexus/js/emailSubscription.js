@@ -58,7 +58,9 @@ class EmailSubscriptionManager {
      * Check if email already exists
      */
     isDuplicate(email) {
-        return this.subscribers.some(sub => sub.email.toLowerCase() === email.toLowerCase());
+        // Only signups confirmed by Brevo count; older entries saved after a failed
+        // request (before this fix) have no `synced` flag and are ignored.
+        return this.subscribers.some(sub => sub.synced && sub.email.toLowerCase() === email.toLowerCase());
     }
 
     /**
@@ -79,8 +81,9 @@ class EmailSubscriptionManager {
             });
 
             if (!response.ok) {
-                const errorData = await response.json();
-                throw new Error(errorData.error || 'Failed to subscribe');
+                let errorData = {};
+                try { errorData = await response.json(); } catch (e) { /* not JSON, e.g. a 404 page */ }
+                throw new Error(errorData.error || ('server responded ' + response.status));
             }
 
             return await response.json();
@@ -133,6 +136,7 @@ class EmailSubscriptionManager {
             // Use Netlify function to add to Brevo and send welcome email
             // (API key is kept secure on the server)
             await this.addToBrevo(email, additionalData);
+            subscriber.synced = true;
 
             // Store locally
             this.subscribers.push(subscriber);
@@ -145,16 +149,9 @@ class EmailSubscriptionManager {
             };
         } catch (error) {
             console.error('Subscription failed:', error.message);
-            
-            // If subscription fails, still store locally as backup
-            this.subscribers.push(subscriber);
-            this.saveSubscribers();
-
-            return {
-                success: false,
-                message: 'Subscription could not be processed: ' + error.message,
-                subscriber: subscriber
-            };
+            // Do not remember a failed signup locally: that would block every retry
+            // with "already subscribed". Throw so the form shows the real error.
+            throw new Error('Subscription could not be processed: ' + error.message);
         }
     }
 
