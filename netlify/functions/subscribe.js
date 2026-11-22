@@ -251,7 +251,7 @@ function getWelcomeEmailTemplate(firstName) {
                         
                         <p>Stay tuned for exciting content!</p>
                         
-                        <a href="https://renewableenergynexus.netlify.app" class="button">Visit Our Website</a>
+                        <a href="https://renewableenergynexus.solutions" class="button">Visit Our Website</a>
                     </div>
                     
                     <div class="footer">
