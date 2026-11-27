@@ -4287,6 +4287,27 @@ button.hero-btn-primary {
     }
 }
 
+/* Gallery variant that shows each photo whole (portrait phone shots).
+   Flex keeps a lone photo or a pair centred instead of stretching it. */
+.expo-gallery--whole {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.expo-gallery--whole figure {
+    flex: 0 1 360px;
+    min-width: 0;
+}
+
+.expo-gallery--whole img,
+.expo-gallery--whole figure:last-child img {
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+}
+
 /* Long URLs printed as link text used to push the page sideways on phones */
 .article-content a,
 .article-sources a,
