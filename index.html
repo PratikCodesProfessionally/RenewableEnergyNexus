@@ -5,14 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Renewable Energy Nexus</title>
     <meta name="description" content="Comprehensive resource on renewable energy technologies, calculators, and global projects">
-    <!-- Google Fonts - Inter (moderne geometrische Schrift wie akeno.ai) -->
+    <!-- Google Fonts: Inter (body), Crimson Pro (headlines), IBM Plex Mono (labels) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
     <link rel="manifest" href="/manifest.json">
     <link rel="stylesheet" href="RenewableEnergyNexus/css/StyleSheet1.css">
+    <link rel="stylesheet" href="RenewableEnergyNexus/css/editorial-base.css">
+    <link rel="stylesheet" href="RenewableEnergyNexus/css/editorial.css">
     <!-- Leaflet Map -->
     <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
 
@@ -47,7 +49,7 @@
         <!-- Hero / Welcome Section with 3D Windrad -->
         <section class="hero" id="home">
             <div class="hero-copy">
-                <span class="hero-eyebrow"><i class="fas fa-wind"></i> Clean power, explained</span>
+                <span class="hero-eyebrow"><i class="fas fa-wind"></i> Wind.explore() // live</span>
                 <h2>Welcome to Renewable Energy Nexus</h2>
                 <p>Your comprehensive resource for understanding and implementing renewable energy solutions. Explore cutting-edge technologies, calculate potential savings, and discover global renewable projects.</p>
 
@@ -268,7 +270,7 @@
         <!-- Solar home explorer: rooftop PV, home battery, wallbox and electric car -->
         <section class="hero hero--reverse solar-hero" id="solar-home" aria-labelledby="solar-home-title">
             <div class="hero-copy">
-                <span class="hero-eyebrow"><i class="fas fa-solar-panel"></i> Solar at home</span>
+                <span class="hero-eyebrow"><i class="fas fa-solar-panel"></i> Solar.home() // live</span>
                 <h2 id="solar-home-title">From rooftop sunshine to driving range</h2>
                 <p>Follow the energy from photons striking the solar cells, through the inverter and home battery, all the way into an electric car. Change the time of day, the season and the clouds, and watch how a real 8.2 kWp system shares out its power.</p>
 
@@ -424,7 +426,7 @@
         <!-- Green hydrogen explorer: wind + solar power a PEM electrolysis plant -->
         <section class="hero h2-hero" id="hydrogen" aria-labelledby="hydrogen-title">
             <div class="hero-copy">
-                <span class="hero-eyebrow"><i class="fas fa-atom"></i> Green hydrogen</span>
+                <span class="hero-eyebrow"><i class="fas fa-atom"></i> H2.electrolysis() // live</span>
                 <h2 id="hydrogen-title">Splitting water with wind and sunshine</h2>
                 <p>A wind farm and a solar park power a 10 MW PEM electrolyser that splits water into hydrogen and oxygen. Explore the plant from the turbines to the 300-bar storage, look inside a single cell, and see how much hydrogen the weather can make.</p>
 
@@ -569,7 +571,7 @@
         <!-- Himalayan hydropower explorer: run-of-river scheme, hazards and river ecology -->
         <section class="hero hero--reverse hy-hero" id="himalaya-hydro" aria-labelledby="himalaya-hydro-title">
             <div class="hero-copy">
-                <span class="hero-eyebrow"><i class="fas fa-mountain"></i> Hydropower in the Himalaya</span>
+                <span class="hero-eyebrow"><i class="fas fa-mountain"></i> Hydro.himalaya() // live</span>
                 <h2 id="himalaya-hydro-title">Power from mountain rivers, and its price</h2>
                 <p>Follow a glacier-fed river through a weir, a tunnel inside the mountain and a 350 m penstock to the turbines. Then switch to Risks to see why the young, quake-prone Himalaya makes hydropower dangerous, and what diverting a river does to its fish, its banks and the people who live beside it.</p>
 
@@ -745,73 +747,91 @@
             </div>
         </section>
 
-        <!-- Features Grid -->
-        <section class="features">
-            <div class="feature-card" style="--card-color: #4CAF50;">
-                <div class="feature-icon">
-                    <i class="fas fa-solar-panel"></i>
-                </div>
-                <h3>Solar Power</h3>
-                <p>Explore the latest advancements in photovoltaic technology and solar farm implementations.</p>
-                <a href="#solar-energy" class="read-more">Learn More →</a>
+        <!-- Start here: numbered entries + savings calculator -->
+        <section class="ed-features" aria-labelledby="start-here-title">
+            <div class="ed-features__lead">
+                <span class="ed-eyebrow">Start here</span>
+                <h2 id="start-here-title">Pick a source, then run the numbers.</h2>
+                <p class="ed-features__intro">Two of the most practical ways to power a home, explained from first principles, and a calculator tuned to the 2026 German market.</p>
+
+                <ol class="ed-entries">
+                    <li>
+                        <a class="ed-entry" href="#solar-energy">
+                            <span class="ed-entry__num">01</span>
+                            <span class="ed-entry__body">
+                                <span class="ed-entry__title">Solar Power</span>
+                                <span class="ed-entry__text">Explore the latest advancements in photovoltaic technology and solar farm implementations.</span>
+                                <span class="ed-entry__meta">Photovoltaics &middot; CSP &middot; Storage</span>
+                            </span>
+                            <span class="ed-entry__arrow" aria-hidden="true">&rarr;</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="ed-entry" href="#wind-energy">
+                            <span class="ed-entry__num">02</span>
+                            <span class="ed-entry__body">
+                                <span class="ed-entry__title">Wind Energy</span>
+                                <span class="ed-entry__text">Discover how modern wind turbines are revolutionizing clean energy production.</span>
+                                <span class="ed-entry__meta">Onshore &middot; Offshore &middot; Floating</span>
+                            </span>
+                            <span class="ed-entry__arrow" aria-hidden="true">&rarr;</span>
+                        </a>
+                    </li>
+                </ol>
             </div>
 
-            <div class="feature-card" style="--card-color: #2196F3;">
-                <div class="feature-icon">
-                    <i class="fas fa-wind"></i>
+            <!-- CALCULATOR -->
+            <div class="ed-calc" id="calculator">
+                <div class="ed-calc__bar" aria-hidden="true">
+                    <span>Calc.savings(DE)</span>
+                    <span class="ed-calc__status">Ready</span>
                 </div>
-                <h3>Wind Energy</h3>
-                <p>Discover how modern wind turbines are revolutionizing clean energy production.</p>
-                <a href="#wind-energy" class="read-more">Learn More →</a>
-            </div>
+                <div class="ed-calc__body">
+                    <h3>Savings calculator</h3>
+                    <p class="ed-calc__meta">German market &middot; 2026 averages</p>
 
-            <!-- CALCULATOR-->
+                    <div class="calculator">
+                        <label for="energy-use">Monthly energy use (kWh)</label>
+                        <input type="number" id="energy-use" placeholder="e.g. 500" min="0" step="1">
 
-            <div class="feature-card" id="calculator">
-                <div class="feature-icon">
-                    <i class="fas fa-calculator"></i>
-                </div>
-                <h3>Savings Calculator <span class="market-badge">German market &middot; 2026</span></h3>
-                <div class="calculator">
-                    <label for="energy-use">Monthly Energy Use (kWh):</label>
-                    <input type="number" id="energy-use" placeholder="e.g. 500" min="0" step="1">
+                        <label for="energy-type">Switch to</label>
+                        <select id="energy-type">
+                            <option value="solar">Solar PV System</option>
+                            <option value="wind">Wind Energy</option>
+                            <option value="hybrid">Hybrid System</option>
+                        </select>
 
-                    <label for="energy-type">Switch to:</label>
-                    <select id="energy-type">
-                        <option value="solar">Solar PV System</option>
-                        <option value="wind">Wind Energy</option>
-                        <option value="hybrid">Hybrid System</option>
-                    </select>
+                        <details class="ed-assume">
+                            <summary>Market assumptions (2026)</summary>
+                            <ul>
+                                <li><span>Rooftop solar</span><span class="ed-leader"></span><span>€1,100–€1,600 / kWp</span></li>
+                                <li><span>Small wind</span><span class="ed-leader"></span><span>€2,400–€3,400 / kW</span></li>
+                                <li><span>Battery storage</span><span class="ed-leader"></span><span>€500–€800 / kWh</span></li>
+                                <li><span>Household electricity</span><span class="ed-leader"></span><span>€0.32–€0.38 / kWh (€0.34 used)</span></li>
+                                <li><span>Feed-in tariff</span><span class="ed-leader"></span><span>≈ €0.08 / kWh surplus</span></li>
+                                <li><span>Grid CO₂ factor</span><span class="ed-leader"></span><span>0.38 kg CO₂ / kWh</span></li>
+                            </ul>
+                        </details>
 
-                    <div class="price-disclaimer">
-                        <i class="fas fa-info-circle"></i> Based on 2026 German market averages:
-                        <ul>
-                            <li>Rooftop solar: €1,100–€1,600/kWp installed</li>
-                            <li>Small wind: €2,400–€3,400/kW installed</li>
-                            <li>Battery storage: €500–€800/kWh</li>
-                            <li>Household electricity: €0.32–€0.38/kWh (€0.34 used)</li>
-                            <li>Feed-in tariff: ≈ €0.08/kWh surplus</li>
-                            <li>Grid CO₂ factor: 0.38 kg CO₂/kWh</li>
-                        </ul>
+                        <button onclick="calculateSavingsDE()">Calculate savings</button>
+
+                        <div id="results" class="calculator-results" aria-live="polite"></div>
+
+                        <p class="disclaimer">
+                            <small>
+                                *Estimates based on German renewable energy market conditions.
+                                <a href="#sources" onclick="showSources()">View data sources</a>
+                            </small>
+                        </p>
                     </div>
-
-                    <button onclick="calculateSavingsDE()">Calculate Savings</button>
-
-                    <div id="results" class="calculator-results" aria-live="polite"></div>
-
-                    <p class="disclaimer">
-                        <small>
-                            *Estimates based on German renewable energy market conditions.
-                            <a href="#sources" onclick="showSources()">View data sources</a>
-                        </small>
-                    </p>
                 </div>
             </div>
         </section>
 
         <!-- Education Section -->
         <section class="education-section" id="education">
-            <h2><i class="fas fa-lightbulb"></i> Understanding Renewable Energy</h2>
+            <span class="ed-eyebrow">Learn</span>
+            <h2>Understanding Renewable Energy</h2>
             <p>Learn about the different types of clean energy sources that are powering our future</p>
 
             <div class="energy-types">
@@ -1314,7 +1334,8 @@
         <!-- Consultation Section -->
         <section class="consultation-section" id="consultation">
             <div class="section-header">
-                <h2><i class="fas fa-solar-panel"></i> Renewable Energy Consultation</h2>
+                <span class="ed-eyebrow">Consult</span>
+                <h2>Renewable Energy Consultation</h2>
                 <p>Get expert advice for your small-scale renewable energy projects</p>
             </div>
 
@@ -1400,7 +1421,8 @@
 
         <!-- Articles Section - Preview Cards -->
         <section id="articles" class="blog-post">
-            <h2><i class="fas fa-newspaper"></i> Featured Articles</h2>
+            <span class="ed-eyebrow">From the field</span>
+            <h2>Featured Articles</h2>
             <p class="section-intro">Explore our in-depth articles on renewable energy technologies and sustainability</p>
 
             <div class="article-cards-grid">
@@ -1504,6 +1526,7 @@
     <script src="RenewableEnergyNexus/js/solarHome3d.js" defer></script>
     <script src="RenewableEnergyNexus/js/hydrogenPlant3d.js" defer></script>
     <script src="RenewableEnergyNexus/js/hydroHimalaya3d.js" defer></script>
+    <script src="RenewableEnergyNexus/js/editorial.js" defer></script>
 </body>
 
 </html>

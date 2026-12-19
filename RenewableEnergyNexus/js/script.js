@@ -960,16 +960,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // GSAP Animations
-    if (typeof gsap !== 'undefined') {
-        gsap.from(".feature-card", {
-            duration: 1,
-            y: 50,
-            opacity: 0,
-            stagger: 0.2,
-            ease: "power2.out"
-        });
-    }
+    // Entrance animations now live in editorial.js (scroll reveals).
 
     // Service Worker
     if ('serviceWorker' in navigator) {

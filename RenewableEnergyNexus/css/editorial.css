@@ -1,0 +1,967 @@
+/* =====================================================================
+   EDITORIAL THEME: HOME PAGE (needs editorial-base.css first)
+   The windmill photo sits behind a warm paper wash; content uses near-
+   black ink, serif headlines, mono labels and hairline rules. Deep navy
+   blocks host the interactive 3D explorers and the newsletter, so their
+   light-on-dark internals keep working.
+   Remove the <link> to this file to return to the previous home page.
+   ===================================================================== */
+
+:root {
+    /* Re-point the legacy accent so stray uses stay on palette. */
+    --primary: var(--ed-green);
+}
+
+/* ---- Base ---------------------------------------------------------- */
+body {
+    background:
+        linear-gradient(180deg, rgba(246, 241, 230, 0.58) 0%, rgba(246, 241, 230, 0.8) 100%),
+        url('../Images/windmills.jpg') no-repeat center center / cover fixed;
+    color: var(--ed-ink);
+    font-family: var(--ed-sans);
+    -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+    outline: 2px solid var(--ed-green);
+    outline-offset: 3px;
+}
+
+.container {
+    width: min(1180px, 92%);
+    padding: 0;
+}
+
+/* Shared section rhythm: a hairline rule, then generous space. */
+.ed-features,
+.education-section,
+.consultation-section,
+.blog-post {
+    border-top: 1px solid var(--ed-line-strong);
+    padding-top: 3.5rem;
+    margin: 4.5rem 0;
+    text-align: left;
+}
+
+/* ---- Explorer heroes: navy blocks ---------------------------------- */
+.hero {
+    background:
+        radial-gradient(110% 130% at 100% 0%, rgba(143, 214, 166, 0.16), transparent 55%),
+        linear-gradient(180deg, var(--ed-navy-2), var(--ed-navy));
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: var(--ed-radius);
+    box-shadow: 0 30px 60px -30px rgba(15, 27, 51, 0.45);
+    max-width: 1180px;
+    margin: 2.5rem auto;
+}
+
+.hero-copy h2 {
+    font-family: var(--ed-serif);
+    font-weight: 500;
+    font-size: clamp(2.1rem, 3.6vw, 3rem);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    color: #fff;
+}
+
+.hero-copy p {
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.hero-eyebrow {
+    font-family: var(--ed-mono);
+    font-weight: 500;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--ed-green-soft);
+    background: transparent;
+    border: 1px solid rgba(143, 214, 166, 0.35);
+    border-radius: 6px;
+}
+
+.hero-btn {
+    border-radius: 999px;
+    font-weight: 500;
+}
+
+.hero-btn-primary {
+    color: var(--ed-navy);
+    background: var(--ed-green-soft);
+    box-shadow: none;
+}
+
+    .hero-btn-primary:hover,
+    .hero-btn-primary:focus-visible {
+        background: #fff;
+        box-shadow: none;
+    }
+
+.hero-btn-ghost {
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+    .hero-btn-ghost:hover,
+    .hero-btn-ghost:focus-visible {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 255, 255, 0.5);
+    }
+
+/* ---- Section headings on paper ------------------------------------- */
+.ed-features h2,
+.education-section > h2,
+.section-header h2,
+.blog-post > h2 {
+    display: block;
+    font-family: var(--ed-serif);
+    font-weight: 500;
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--ed-ink);
+    text-align: left;
+    margin: 0 0 1rem;
+    max-width: 18ch;
+}
+
+    .education-section > h2::after {
+        content: none;
+    }
+
+.ed-features__intro,
+.education-section > p,
+.section-header p,
+.blog-post > .section-intro {
+    font-weight: 300;
+    font-size: 1.15rem;
+    line-height: 1.6;
+    color: var(--ed-ink-2);
+    text-align: left;
+    max-width: 46ch;
+    margin: 0;
+}
+
+.consultation-section .section-header {
+    text-align: left;
+}
+
+/* =====================================================================
+   START HERE: numbered entries + calculator instrument
+   ===================================================================== */
+.ed-features {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+    gap: 3rem 4.5rem;
+    align-items: start;
+}
+
+.ed-entries {
+    list-style: none;
+    margin: 2.75rem 0 0;
+    padding: 0;
+    border-top: 1px solid var(--ed-line-strong);
+}
+
+.ed-entry {
+    position: relative;
+    display: grid;
+    grid-template-columns: 3.25rem minmax(0, 1fr) auto;
+    gap: 1rem;
+    align-items: start;
+    padding: 1.9rem 0.25rem 1.9rem 0;
+    border-bottom: 1px solid var(--ed-line-strong);
+    color: var(--ed-ink);
+    text-decoration: none;
+}
+
+    /* A green rule draws across the entry on hover. */
+    .ed-entry::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -1px;
+        height: 1px;
+        width: 100%;
+        background: var(--ed-green);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.6s var(--ed-ease);
+    }
+
+    .ed-entry:hover::after,
+    .ed-entry:focus-visible::after {
+        transform: scaleX(1);
+    }
+
+.ed-entry__num {
+    font-family: var(--ed-mono);
+    font-size: 0.78rem;
+    color: var(--ed-ink-3);
+    padding-top: 0.85rem;
+}
+
+.ed-entry__title {
+    display: block;
+    font-family: var(--ed-serif);
+    font-weight: 500;
+    font-size: clamp(2rem, 3.4vw, 2.75rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    transition: color 0.3s ease;
+}
+
+.ed-entry:hover .ed-entry__title,
+.ed-entry:focus-visible .ed-entry__title {
+    font-style: italic;
+    color: var(--ed-green-ink);
+}
+
+.ed-entry__text {
+    display: block;
+    margin-top: 0.6rem;
+    max-width: 42ch;
+    font-weight: 300;
+    font-size: 1.02rem;
+    line-height: 1.6;
+    color: var(--ed-ink-2);
+}
+
+.ed-entry__meta {
+    display: block;
+    margin-top: 0.9rem;
+    font-family: var(--ed-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ed-ink-3);
+}
+
+.ed-entry__arrow {
+    font-family: var(--ed-serif);
+    font-size: 2rem;
+    line-height: 1;
+    padding-top: 0.5rem;
+    color: var(--ed-ink-3);
+    transform: translateX(-8px);
+    transition: transform 0.45s var(--ed-ease), color 0.3s ease;
+}
+
+.ed-entry:hover .ed-entry__arrow,
+.ed-entry:focus-visible .ed-entry__arrow {
+    transform: none;
+    color: var(--ed-green);
+}
+
+/* ---- Calculator as an instrument panel ----------------------------- */
+.ed-calc {
+    position: sticky;
+    top: 4.5rem;
+    background: var(--ed-paper-2);
+    border: 1px solid var(--ed-line-strong);
+    border-radius: var(--ed-radius);
+    overflow: hidden;
+    box-shadow: 0 24px 48px -32px rgba(20, 20, 18, 0.35);
+    color: var(--ed-ink);
+}
+
+.ed-calc__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.85rem 1.4rem;
+    background: var(--ed-navy);
+    font-family: var(--ed-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.ed-calc__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--ed-green-soft);
+}
+
+    .ed-calc__status::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: currentColor;
+        box-shadow: 0 0 0 0 rgba(143, 214, 166, 0.6);
+        animation: ed-pulse 2.4s ease-out infinite;
+    }
+
+@keyframes ed-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(143, 214, 166, 0.55); }
+    70% { box-shadow: 0 0 0 8px rgba(143, 214, 166, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(143, 214, 166, 0); }
+}
+
+.ed-calc__body {
+    padding: 1.75rem 1.6rem 1.25rem;
+}
+
+    .ed-calc__body h3 {
+        margin: 0;
+        font-family: var(--ed-serif);
+        font-weight: 500;
+        font-size: 1.9rem;
+        letter-spacing: -0.015em;
+        color: var(--ed-ink);
+    }
+
+.ed-calc__meta {
+    margin: 0.35rem 0 0;
+    font-family: var(--ed-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ed-ink-3);
+}
+
+.ed-calc .calculator {
+    padding: 0.5rem 0 0;
+}
+
+    .ed-calc .calculator label {
+        font-family: var(--ed-mono);
+        font-size: 0.72rem;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--ed-ink-2);
+        margin: 1.25rem 0 0.5rem;
+    }
+
+    .ed-calc .calculator input,
+    .ed-calc .calculator select,
+    .ed-calc .calculator select option {
+        background-color: #fff;
+        color: var(--ed-ink);
+        border: 1px solid var(--ed-line-strong);
+        border-radius: 10px;
+        margin-bottom: 0;
+    }
+
+    .ed-calc .calculator select {
+        background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23555'%3E%3Cpath d='M4.2 6.1 8 9.9l3.8-3.8 1.2 1.2L8 12.3 3 7.3z'/%3E%3C/svg%3E");
+    }
+
+        .ed-calc .calculator input:focus,
+        .ed-calc .calculator select:focus {
+            border-color: var(--ed-green);
+            box-shadow: 0 0 0 3px rgba(47, 125, 79, 0.18);
+        }
+
+    .ed-calc .calculator button {
+        background: var(--ed-ink);
+        color: var(--ed-paper);
+        border-radius: 999px;
+        font-weight: 500;
+        margin: 1.25rem 0 1rem;
+        padding: 0.85rem;
+    }
+
+        .ed-calc .calculator button:hover {
+            background: var(--ed-green);
+            transform: none;
+        }
+
+/* Assumptions: a quiet, expandable spec sheet with dotted leaders. */
+.ed-assume {
+    margin-top: 1.25rem;
+    border-top: 1px solid var(--ed-line);
+    border-bottom: 1px solid var(--ed-line);
+}
+
+    .ed-assume summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.8rem 0;
+        cursor: pointer;
+        list-style: none;
+        font-family: var(--ed-mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--ed-ink-2);
+    }
+
+        .ed-assume summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .ed-assume summary::after {
+            content: "+";
+            font-size: 1rem;
+            color: var(--ed-ink-3);
+            transition: transform 0.3s ease;
+        }
+
+    .ed-assume[open] summary::after {
+        transform: rotate(45deg);
+    }
+
+    .ed-assume ul {
+        list-style: none;
+        margin: 0;
+        padding: 0 0 0.9rem;
+    }
+
+    .ed-assume li {
+        display: flex;
+        align-items: baseline;
+        gap: 0.5rem;
+        padding: 0.3rem 0;
+        font-size: 0.85rem;
+        color: var(--ed-ink-2);
+    }
+
+        .ed-assume li::after {
+            content: none;
+        }
+
+        .ed-assume li span:first-child {
+            white-space: nowrap;
+        }
+
+        .ed-assume li .ed-leader {
+            flex: 1;
+            border-bottom: 1px dotted var(--ed-line-strong);
+            transform: translateY(-0.25em);
+        }
+
+        .ed-assume li span:last-child {
+            font-family: var(--ed-mono);
+            font-size: 0.78rem;
+            color: var(--ed-ink);
+            text-align: right;
+        }
+
+.ed-calc .calculator-results {
+    background: #fff;
+    border: 1px solid var(--ed-line);
+    border-left: 3px solid var(--ed-green);
+    border-radius: 10px;
+}
+
+    .ed-calc .calculator-results h4 {
+        color: var(--ed-ink);
+    }
+
+.ed-calc .co2-badge {
+    background: rgba(47, 125, 79, 0.08);
+    border-color: rgba(47, 125, 79, 0.35);
+    color: var(--ed-green-ink);
+}
+
+.ed-calc .result-item {
+    background: var(--ed-paper-2);
+    border-color: var(--ed-line);
+}
+
+.ed-calc .result-label {
+    font-family: var(--ed-mono);
+    color: var(--ed-ink-3);
+}
+
+.ed-calc .result-value {
+    color: var(--ed-green);
+}
+
+.ed-calc .result-basis,
+.ed-calc .disclaimer {
+    color: var(--ed-ink-2);
+}
+
+    .ed-calc .disclaimer a {
+        color: var(--ed-green);
+        border-bottom-color: var(--ed-green);
+    }
+
+        .ed-calc .disclaimer a:hover {
+            color: var(--ed-green-ink);
+        }
+
+/* =====================================================================
+   EDUCATION: a numbered contents list instead of tiles
+   (cards are built by presentation.js; this is CSS only)
+   ===================================================================== */
+.education-section .energy-types {
+    display: block;
+    counter-reset: deck;
+    margin-top: 2.75rem;
+    border-top: 1px solid var(--ed-line-strong);
+}
+
+.education-section .energy-card {
+    counter-increment: deck;
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr) minmax(0, 1.25fr) 11rem;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 2rem 1rem 2rem 0;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--ed-line-strong);
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+    color: var(--ed-ink);
+    transition: background-color 0.4s ease, padding 0.5s var(--ed-ease);
+}
+
+    /* Number column (was the coloured top strip). */
+    .education-section .energy-card::before {
+        content: counter(deck, decimal-leading-zero);
+        position: static;
+        grid-column: 1;
+        grid-row: 1;
+        height: auto;
+        background: none;
+        font-family: var(--ed-mono);
+        font-size: 0.8rem;
+        color: var(--ed-ink-3);
+        padding-left: 0.25rem;
+        transition: color 0.3s ease;
+    }
+
+    /* The deck's own accent colour draws along the bottom on hover. */
+    .education-section .energy-card::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -1px;
+        height: 2px;
+        background: var(--card-accent);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.7s var(--ed-ease);
+    }
+
+    .education-section .energy-card:hover,
+    .education-section .energy-card:focus-visible {
+        transform: none;
+        box-shadow: none;
+        border-color: var(--ed-line-strong);
+        background-color: color-mix(in srgb, var(--card-accent) 7%, transparent);
+        padding-left: 1rem;
+    }
+
+        .education-section .energy-card:hover::after,
+        .education-section .energy-card:focus-visible::after {
+            transform: scaleX(1);
+        }
+
+        .education-section .energy-card:hover::before,
+        .education-section .energy-card:focus-visible::before {
+            color: var(--card-accent);
+        }
+
+.education-section .energy-header {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.education-section .energy-icon {
+    display: none;
+}
+
+.education-section .energy-card h3 {
+    font-family: var(--ed-serif);
+    font-weight: 500;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--ed-ink);
+}
+
+.education-section .energy-card:hover h3,
+.education-section .energy-card:focus-visible h3 {
+    font-style: italic;
+}
+
+.education-section .energy-card__blurb {
+    grid-column: 3;
+    grid-row: 1;
+    margin: 0;
+    font-weight: 300;
+    font-size: 1rem;
+    color: var(--ed-ink-2);
+}
+
+.education-section .energy-card__cta {
+    grid-column: 4;
+    grid-row: 1;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.education-section .energy-card__count {
+    font-family: var(--ed-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ed-ink-3);
+}
+
+    .education-section .energy-card__count i {
+        display: none;
+    }
+
+.education-section .energy-card__open {
+    font-family: var(--ed-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ed-ink);
+}
+
+    .education-section .energy-card__open i {
+        color: var(--card-accent);
+    }
+
+/* Without JavaScript the full text shows under each title. */
+.education-section .energy-content {
+    grid-column: 2 / -1;
+}
+
+/* =====================================================================
+   CONSULTATION: paper cards
+   ===================================================================== */
+.consultation-section {
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-radius: 0;
+    padding: 3.5rem 0 0;
+}
+
+.consultation-options {
+    gap: 1.25rem;
+    margin-top: 2.5rem;
+}
+
+.consultation-card {
+    background: var(--ed-paper-2);
+    border: 1px solid var(--ed-line-strong);
+    border-radius: var(--ed-radius);
+    color: var(--ed-ink);
+    padding: 1.75rem 1.5rem;
+}
+
+    .consultation-card:hover {
+        background: #fff;
+        box-shadow: none;
+        transform: none;
+    }
+
+    .consultation-card h3 {
+        font-family: var(--ed-serif);
+        font-weight: 500;
+        font-size: 1.6rem;
+        color: var(--ed-ink);
+    }
+
+    .consultation-card ul {
+        color: var(--ed-ink-2);
+        font-weight: 300;
+    }
+
+.consultation-icon {
+    font-size: 1.1rem;
+    color: var(--ed-green);
+    margin-bottom: 0.75rem;
+}
+
+.consult-btn {
+    background: var(--ed-ink);
+    color: var(--ed-paper);
+    border-radius: 999px;
+    font-weight: 500;
+}
+
+    .consult-btn:hover {
+        background: var(--ed-green);
+        color: #fff;
+    }
+
+/* =====================================================================
+   NEWSLETTER: navy call-to-action block
+   ===================================================================== */
+.newsletter {
+    background: linear-gradient(180deg, var(--ed-navy-2), var(--ed-navy));
+    border: none;
+    border-radius: var(--ed-radius);
+    box-shadow: 0 30px 60px -30px rgba(15, 27, 51, 0.45);
+}
+
+    .newsletter h3 {
+        font-family: var(--ed-serif);
+        font-weight: 500;
+        font-size: clamp(1.8rem, 3vw, 2.4rem);
+        letter-spacing: -0.01em;
+    }
+
+        .newsletter h3 i {
+            display: none;
+        }
+
+    .newsletter > p {
+        font-weight: 300;
+    }
+
+.form-input {
+    border-radius: 10px;
+}
+
+.subscribe-btn {
+    background: var(--ed-green-soft);
+    color: var(--ed-navy);
+    border-radius: 999px;
+    font-weight: 500;
+    box-shadow: none;
+}
+
+    .subscribe-btn:hover {
+        background: #fff;
+    }
+
+.newsletter .consent-checkbox a {
+    color: var(--ed-green-soft) !important;
+}
+
+.subscriber-stats {
+    font-family: var(--ed-mono);
+    font-size: 0.8rem;
+}
+
+    .subscriber-stats i {
+        color: var(--ed-green-soft);
+    }
+
+/* =====================================================================
+   FEATURED ARTICLES: paper cards
+   ===================================================================== */
+.blog-post {
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    box-shadow: none;
+    padding: 3.5rem 0 0;
+    max-width: none;
+}
+
+    .blog-post:hover {
+        transform: none;
+    }
+
+.article-cards-grid {
+    max-width: none;
+    margin: 2.5rem 0 2rem;
+}
+
+.article-card-preview {
+    background: var(--ed-paper-2);
+    border: 1px solid var(--ed-line-strong);
+    border-radius: var(--ed-radius);
+    box-shadow: none;
+}
+
+    .article-card-preview:hover {
+        transform: translateY(-3px);
+        border-color: rgba(20, 20, 18, 0.3);
+        box-shadow: 0 24px 48px -32px rgba(20, 20, 18, 0.35);
+    }
+
+.article-tag {
+    font-family: var(--ed-mono);
+    font-weight: 500;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: transparent;
+    color: var(--ed-green);
+    border: 1px solid rgba(47, 125, 79, 0.35);
+    border-radius: 6px;
+}
+
+.article-card-content h3 {
+    font-family: var(--ed-serif);
+    font-weight: 500;
+    font-size: 1.35rem;
+    line-height: 1.2;
+    color: var(--ed-ink);
+}
+
+.article-card-content p {
+    color: var(--ed-ink-2);
+    font-weight: 300;
+}
+
+.article-card-meta {
+    font-family: var(--ed-mono);
+    font-size: 0.72rem;
+    color: var(--ed-ink-3);
+}
+
+.view-more-container {
+    text-align: left;
+}
+
+.view-more-btn {
+    background: var(--ed-ink);
+    color: var(--ed-paper);
+    border-radius: 999px;
+    font-weight: 500;
+}
+
+    .view-more-btn:hover {
+        background: var(--ed-green);
+        color: #fff;
+    }
+
+/* =====================================================================
+   FOOTER: navy, quiet
+   ===================================================================== */
+footer {
+    background: var(--ed-navy);
+    color: rgba(255, 255, 255, 0.75);
+    margin-top: 5rem;
+    padding: 3.5rem 4% 2.5rem;
+}
+
+    footer .contact-info h3 {
+        font-family: var(--ed-serif);
+        font-weight: 500;
+        font-size: 2rem;
+        color: #fff;
+    }
+
+        footer .contact-info h3 i {
+            display: none;
+        }
+
+    footer .email-link {
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 999px;
+    }
+
+        footer .email-link:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.5);
+            box-shadow: none;
+        }
+
+        footer .email-link i {
+            color: var(--ed-green-soft);
+        }
+
+    footer .social-links a:hover {
+        color: var(--ed-green-soft);
+    }
+
+    footer > p {
+        font-family: var(--ed-mono);
+        font-size: 0.75rem;
+        letter-spacing: 0.03em;
+    }
+
+    footer .photo-credit a {
+        color: var(--ed-green-soft);
+    }
+
+/* =====================================================================
+   SMALL SCREENS
+   ===================================================================== */
+@media (max-width: 900px) {
+    .ed-features {
+        grid-template-columns: 1fr;
+    }
+
+    .ed-calc {
+        position: static;
+    }
+
+    .education-section .energy-card {
+        grid-template-columns: 3rem minmax(0, 1fr);
+        gap: 0.6rem 1rem;
+        padding: 1.6rem 0;
+    }
+
+        .education-section .energy-card:hover,
+        .education-section .energy-card:focus-visible {
+            padding-left: 0.5rem;
+        }
+
+    .education-section .energy-card::before {
+        grid-row: 1;
+        align-self: start;
+        padding-top: 0.6rem;
+    }
+
+    .education-section .energy-card__blurb {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    .education-section .energy-card__cta {
+        grid-column: 2;
+        grid-row: 3;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+    }
+}
+
+/* =====================================================================
+   FROSTED PANELS
+   Text sections sit on frosted paper so the photo stays visible around
+   them but never runs sharp edges behind the words.
+   (Kept last so it wins over the per-section rules above. Overlays are
+   attached to <body>, so backdrop-filter here does not affect them.)
+   ===================================================================== */
+.ed-features,
+.education-section,
+.consultation-section,
+.blog-post {
+    background: rgba(246, 241, 230, 0.8);
+    -webkit-backdrop-filter: blur(18px) saturate(1.1);
+    backdrop-filter: blur(18px) saturate(1.1);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: var(--ed-radius);
+    box-shadow: 0 30px 60px -40px rgba(20, 20, 18, 0.35);
+    padding: clamp(1.75rem, 4vw, 3.5rem);
+    margin: 2.5rem 0;
+}
+
+    .blog-post:hover {
+        transform: none;
+    }
+
+@media (max-width: 600px) {
+    .ed-features,
+    .education-section,
+    .consultation-section,
+    .blog-post {
+        padding: 1.5rem 1.15rem;
+    }
+}

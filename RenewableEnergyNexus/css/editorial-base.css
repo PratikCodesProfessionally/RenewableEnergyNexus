@@ -1,0 +1,217 @@
+/* =====================================================================
+   EDITORIAL BASE (shared by every page)
+   Design tokens, the cream masthead + sticky mono navigation, small
+   "// label" eyebrows, and the scroll-reveal animations driven by
+   editorial.js. Page content styling lives elsewhere.
+   ===================================================================== */
+
+:root {
+    --ed-paper: #f6f1e6;          /* page */
+    --ed-paper-2: #fbf8f1;        /* raised surfaces */
+    --ed-ink: #141412;            /* primary text */
+    --ed-ink-2: rgba(20, 20, 18, 0.76);
+    --ed-ink-3: rgba(20, 20, 18, 0.58);
+    --ed-line: rgba(20, 20, 18, 0.10);
+    --ed-line-strong: rgba(20, 20, 18, 0.18);
+    --ed-navy: #0f1b33;
+    --ed-navy-2: #16253f;
+    --ed-green: #2f7d4f;          /* accent on paper */
+    --ed-green-ink: #215c39;      /* hover / pressed */
+    --ed-green-soft: #8fd6a6;     /* accent on navy */
+
+    --ed-serif: "Crimson Pro", Georgia, "Times New Roman", serif;
+    --ed-sans: "Inter", "Segoe UI", system-ui, sans-serif;
+    --ed-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --ed-radius: 14px;
+    --ed-ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+/* ---- Masthead ------------------------------------------------------ */
+body > header {
+    background: var(--ed-paper);
+    box-shadow: none;
+    border: 0;
+    padding: 1.6rem max(4%, calc((100% - 1180px) / 2)) 1.1rem;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    text-align: left;
+}
+
+    body > header .logo-title {
+        font-family: var(--ed-serif);
+        font-weight: 500;
+        font-size: clamp(1.6rem, 2.6vw, 2rem);
+        letter-spacing: -0.01em;
+        line-height: 1.2;
+        color: var(--ed-ink);
+        margin: 0;
+    }
+
+    body > header .tagline {
+        font-family: var(--ed-mono);
+        font-size: 0.75rem;
+        font-weight: 400;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--ed-ink-3);
+        margin: 0;
+    }
+
+/* ---- Navigation ---------------------------------------------------- */
+body > nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem;
+    background: rgba(246, 241, 230, 0.9);
+    -webkit-backdrop-filter: saturate(1.2) blur(10px);
+    backdrop-filter: saturate(1.2) blur(10px);
+    border-top: 1px solid var(--ed-line);
+    border-bottom: 1px solid var(--ed-line);
+    padding: 0.35rem 4%;
+}
+
+    body > nav a {
+        font-family: var(--ed-mono);
+        font-size: 0.78rem;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--ed-ink-2);
+        text-decoration: none;
+        padding: 0.55rem 0.85rem;
+        border-radius: 999px;
+        transition: color 0.2s ease, background 0.2s ease;
+    }
+
+        body > nav a:hover,
+        body > nav a:focus-visible,
+        body > nav a.active,
+        body > nav a[aria-current="page"] {
+            color: var(--ed-ink);
+            background: rgba(20, 20, 18, 0.06);
+            border-bottom: 0;
+            transform: none;
+        }
+
+        body > nav a:focus-visible {
+            outline: 2px solid var(--ed-green);
+            outline-offset: 2px;
+        }
+
+/* Phones: one swipeable row instead of a tall stack. */
+@media (max-width: 760px) {
+    body > header {
+        padding: 1.2rem 5% 0.9rem;
+    }
+
+    body > nav {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        align-items: center;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding: 0.35rem 3%;
+    }
+
+        body > nav::-webkit-scrollbar {
+            display: none;
+        }
+
+        body > nav a {
+            flex: 0 0 auto;
+            width: auto;
+            white-space: nowrap;
+        }
+}
+
+/* ---- Eyebrow label ------------------------------------------------- */
+.ed-eyebrow {
+    display: inline-block;
+    font-family: var(--ed-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ed-green);
+    margin-bottom: 0.9rem;
+}
+
+    .ed-eyebrow::before {
+        content: "// ";
+        color: var(--ed-ink-3);
+    }
+
+/* ---- Scroll reveals (classes added by editorial.js) ----------------- */
+
+/* Headings: each word rises out of a mask and comes into focus. */
+.ed-word {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+}
+
+    .ed-word > span {
+        display: inline-block;
+        transform: translateY(110%);
+        opacity: 0;
+        filter: blur(6px);
+        transition:
+            transform 0.95s var(--ed-ease) calc(var(--i, 0) * 55ms),
+            opacity 0.6s ease calc(var(--i, 0) * 55ms),
+            filter 0.8s ease calc(var(--i, 0) * 55ms);
+    }
+
+.is-in .ed-word > span {
+    transform: none;
+    opacity: 1;
+    filter: none;
+}
+
+/* Eyebrows type themselves out. */
+.ed-js .ed-eyebrow {
+    clip-path: inset(0 100% 0 0);
+}
+
+    .ed-js .ed-eyebrow.is-in {
+        clip-path: inset(0 0 0 0);
+        transition: clip-path 0.7s steps(16, end);
+    }
+
+/* Blocks: a soft rise. `backwards` releases the transform afterwards,
+   so the element's own hover effects keep working. */
+.ed-js .ed-rise:not(.is-in) {
+    opacity: 0;
+}
+
+.ed-rise.is-in {
+    animation: ed-rise 0.9s var(--ed-ease) var(--d, 0ms) backwards;
+}
+
+@keyframes ed-rise {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ed-word > span,
+    .ed-js .ed-eyebrow,
+    .ed-js .ed-rise:not(.is-in) {
+        transform: none !important;
+        opacity: 1 !important;
+        filter: none !important;
+        clip-path: none !important;
+    }
+}
