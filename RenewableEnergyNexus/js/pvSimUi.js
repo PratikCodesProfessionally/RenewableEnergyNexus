@@ -511,7 +511,9 @@
         weatherKey = key;
         const src = weather.source || {};
         hint.className = 'pvs-hint is-ok';
-        hint.textContent = `Typical year from ${src.radiationDb || 'PVGIS'}` +
+        hint.textContent = (src.backup
+            ? `PVGIS is unavailable, so this uses backup weather from Open-Meteo (${src.radiationDb || 'ERA5'})`
+            : `Typical year from ${src.radiationDb || 'PVGIS'}`) +
             (src.yearMin ? `, ${src.yearMin}–${src.yearMax}` : '') +
             (weather.location && weather.location.elevation != null ? ` · ${nf0.format(weather.location.elevation)} m above sea level` : '') +
             (terrain ? '' : ' · terrain horizon unavailable');
@@ -823,8 +825,14 @@
         const list = (items) => { const ul = document.createElement('ul'); items.forEach((t) => { const li = document.createElement('li'); li.textContent = t; ul.appendChild(li); }); body.appendChild(ul); };
 
         add('h4', 'Weather');
-        add('p', `A typical meteorological year from PVGIS (European Commission, Joint Research Centre) for ${config.location.lat}, ${config.location.lon}: hourly global, direct and diffuse sunlight, air temperature and wind. Radiation from ${src.radiationDb || 'satellite data'}, temperature and wind from ${src.meteoDb || 'reanalysis'}` +
-            (src.yearMin ? `, each month picked as the most typical one between ${src.yearMin} and ${src.yearMax}.` : '.'));
+        if (src.backup) {
+            add('p', `PVGIS could not be reached, so this run uses backup weather from Open-Meteo (Copernicus ERA5 reanalysis) for the 10 km area around ${config.location.lat}, ${config.location.lon}: hourly global, direct and diffuse sunlight, air temperature and wind` +
+                (src.yearMin ? `, each month picked as the most typical one between ${src.yearMin} and ${src.yearMax}.` : '.') +
+                ' ERA5 is a coarser weather model than the satellite data PVGIS uses, so yields can differ from PVGIS by up to about 10 %, usually on the low side in sunny places. Reload later to switch back to PVGIS.');
+        } else {
+            add('p', `A typical meteorological year from PVGIS (European Commission, Joint Research Centre) for ${config.location.lat}, ${config.location.lon}: hourly global, direct and diffuse sunlight, air temperature and wind. Radiation from ${src.radiationDb || 'satellite data'}, temperature and wind from ${src.meteoDb || 'reanalysis'}` +
+                (src.yearMin ? `, each month picked as the most typical one between ${src.yearMin} and ${src.yearMax}.` : '.'));
+        }
         add('h4', 'From sunlight to electricity');
         list([
             'Sun position every hour from the date, time and your coordinates.',
@@ -1492,7 +1500,9 @@
             `Module degradation ${nf2.format(config.finance.pvDegradationPctPerYear)} % a year; battery fade ${nf1.format(config.battery.fadePctPerYear)} % a year. ` +
             `Discount rate ${nf1.format(config.finance.discountRatePct)} %. Grid CO2 ${nf2.format(config.finance.co2KgPerKwh)} kg/kWh. ` +
             `Feed-in limit: ${({ none: 'none', pct60: '60 % of kWp', pct70: '70 % of kWp', zero: 'zero export', custom: nf1.format(config.grid.exportLimitKw || 0) + ' kW' })[config.grid.exportLimit]}.`);
-        p(`Weather: PVGIS typical meteorological year (${src.radiationDb || 'PVGIS'}${src.meteoDb ? ', ' + src.meteoDb : ''}${src.yearMin ? ', ' + src.yearMin + '-' + src.yearMax : ''}), (c) European Union. ` +
+        p((src.backup
+            ? `Weather: backup typical year from Open-Meteo.com (Copernicus ERA5 reanalysis${src.yearMin ? ', ' + src.yearMin + '-' + src.yearMax : ''}, CC BY 4.0), used because PVGIS was unavailable. `
+            : `Weather: PVGIS typical meteorological year (${src.radiationDb || 'PVGIS'}${src.meteoDb ? ', ' + src.meteoDb : ''}${src.yearMin ? ', ' + src.yearMin + '-' + src.yearMax : ''}), (c) European Union. `) +
             `Model: Hay-Davies transposition, ASHRAE incidence losses, Faiman module temperature, ${config.module.technology === 'pvgis' ? 'Huld (2011) c-Si efficiency' : 'modern-module low-light curve'}, hourly battery dispatch, BDEW H0 household profile.`);
         y += 6;
         p('This report is an informed first estimate, not a binding plan or financial advice. Have an installer check your roof, grid connection and subsidies before you buy.', 8.5);
